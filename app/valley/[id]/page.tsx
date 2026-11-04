@@ -307,7 +307,7 @@ export default function ValleyDetailPage({
             Get instant push alerts for {valley.name}
           </h3>
           <p className="text-teal-100 text-xs sm:text-sm max-w-lg leading-relaxed">
-            Receive automated SMS, WhatsApp, and Web Push notifications in English, Urdu, and Khowar if water thresholds trigger a Warning or Danger alert.
+            Receive automated SMS, WhatsApp, and Web Push notifications in English if water thresholds trigger a Warning or Danger alert.
           </p>
         </div>
 

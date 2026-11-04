@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
 import SentinelLogo from "@/components/SentinelLogo";
 import {
   MapPin,
@@ -115,10 +114,8 @@ export default function SiteHeader() {
           </Link>
         </nav>
 
-        {/* Language Switcher & Mobile Hamburger */}
+        {/* Mobile Hamburger */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-          <LanguageSwitcher />
-
           <button
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"

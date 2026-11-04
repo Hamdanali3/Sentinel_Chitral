@@ -760,7 +760,7 @@ export default function AboutPage() {
             Protect Your Family with Early Flood Dispatches
           </h3>
           <p className="text-slate-400 text-xs sm:text-sm max-w-xl">
-            Get instant SMS, WhatsApp, and Web Push notifications in English, Urdu, and Khowar the moment satellite water indices or river sensors breach safe thresholds.
+            Get instant SMS, WhatsApp, and Web Push notifications in English the moment satellite water indices or river sensors breach safe thresholds.
           </p>
         </div>
 

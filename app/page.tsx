@@ -44,8 +44,6 @@ const RiskMap = dynamic(() => import("@/components/RiskMap"), {
   ),
 });
 
-// Chatbot uses browser APIs
-const Chatbot = dynamic(() => import("@/components/Chatbot"), { ssr: false });
 
 const DEFAULT_VALLEYS: ValleyRisk[] = [
   { id: "1", name: "Bumburet (Kalash)", coordinates: [71.6888, 35.7088], riskLevel: "Low", description: "Stable lake perimeter and minimal thermal melt.", confidence: 0.88, updatedAt: new Date().toISOString() },
@@ -558,8 +556,8 @@ export default function Home() {
             },
             {
               icon: Radio,
-              title: "Multilingual Outbound Dispatches",
-              desc: "Automated instant push alerts delivered via Web Push, SMS, and WhatsApp in English, Urdu (اردو), and Khowar (کھوار) even in low-connectivity valleys.",
+              title: "Instant Outbound Dispatches",
+              desc: "Automated instant push alerts delivered via Web Push, SMS, and WhatsApp in English even in low-connectivity valleys.",
               color: "text-amber-700 bg-amber-50 border-amber-100",
             },
           ].map((item) => {
@@ -613,8 +611,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* AI Assistant */}
-      <Chatbot />
+
     </div>
   );
 }

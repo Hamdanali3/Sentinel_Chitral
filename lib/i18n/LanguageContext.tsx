@@ -25,11 +25,6 @@ function emitChange() {
 }
 
 function getLangSnapshot(): Language {
-  if (typeof window === "undefined") return "en";
-  const saved = localStorage.getItem("sentinel_lang") as Language | null;
-  if (saved === "en" || saved === "ur" || saved === "kw") {
-    return saved;
-  }
   return "en";
 }
 
@@ -50,27 +45,22 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const lang = useSyncExternalStore(subscribeLang, getLangSnapshot, getLangServerSnapshot);
 
   useEffect(() => {
-    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-    document.documentElement.lang = lang;
+    document.documentElement.dir = "ltr";
+    document.documentElement.lang = "en";
   }, [lang]);
 
-  const setLang = (newLang: Language) => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("sentinel_lang", newLang);
-      document.documentElement.dir = newLang === "en" ? "ltr" : "rtl";
-      document.documentElement.lang = newLang;
-    }
+  const setLang = (_newLang: Language) => {
     emitChange();
   };
 
-  const isRTL = lang === "ur" || lang === "kw";
+  const isRTL = false;
 
   return (
     <LanguageContext.Provider
       value={{
-        lang,
+        lang: "en",
         setLang,
-        t: translations[lang] || translations.en,
+        t: translations.en,
         isRTL,
       }}
     >

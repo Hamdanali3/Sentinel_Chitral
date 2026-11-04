@@ -7,7 +7,7 @@ import { parseSubscriptionPayload } from "@/lib/validation";
  * POST /api/subscribe
  *
  * Saves an FCM token and valley preferences to Firestore.
- * Body: { fcmToken: string, valleys: string[], language: "en" | "ur" | "kw" }
+ * Body: { fcmToken: string, valleys: string[], language: "en" }
  */
 export async function POST(req: NextRequest) {
   try {

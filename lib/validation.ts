@@ -10,7 +10,7 @@ export const VALLEYS = [
 ] as const;
 
 export const RISK_LEVELS = ["Watch", "Warning", "Danger"] as const;
-export const LANGUAGES = ["en", "ur", "kw"] as const;
+export const LANGUAGES = ["en"] as const;
 
 type Valley = (typeof VALLEYS)[number];
 type RiskLevel = (typeof RISK_LEVELS)[number];

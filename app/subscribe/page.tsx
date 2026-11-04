@@ -19,7 +19,7 @@ const ALL_VALLEYS = ["Bumburet", "Rumbur", "Birir", "Reshun", "Mastuj", "Yarkhun
 
 export default function SubscribePage() {
   const [selected, setSelected] = useState<string[]>([]);
-  const [language, setLanguage] = useState<"en" | "ur" | "kw">("en");
+  const language = "en";
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
 
@@ -134,33 +134,19 @@ export default function SubscribePage() {
         </div>
 
         {/* Preferred Language Selection */}
-        <div className="space-y-3 pt-2 border-t border-gray-100">
+        <div className="space-y-2 pt-2 border-t border-gray-100">
           <h2 className="font-bold text-sm text-gray-900 flex items-center gap-1.5">
             <Globe size={15} className="text-teal-600" />
-            <span>Preferred Alert Language</span>
+            <span>Alert Language</span>
           </h2>
-          <div className="grid grid-cols-3 gap-2">
-            {[
-              { code: "en", label: "English", sub: "Global" },
-              { code: "ur", label: "اردو", sub: "National" },
-              { code: "kw", label: "کھوار", sub: "Indigenous" },
-            ].map((lang) => (
-              <button
-                key={lang.code}
-                type="button"
-                onClick={() => setLanguage(lang.code as typeof language)}
-                className={`py-2.5 px-2 rounded-xl border text-xs font-bold transition flex flex-col items-center justify-center gap-0.5 ${
-                  language === lang.code
-                    ? "bg-teal-800 text-white border-teal-800 shadow-xs"
-                    : "bg-white text-gray-700 border-gray-200 hover:border-teal-400"
-                }`}
-              >
-                <span>{lang.label}</span>
-                <span className={`text-[10px] font-normal ${language === lang.code ? "text-teal-200" : "text-gray-400"}`}>
-                  {lang.sub}
-                </span>
-              </button>
-            ))}
+          <div className="p-3 bg-teal-50/60 border border-teal-200/80 rounded-xl text-xs text-teal-900 flex items-center justify-between">
+            <div>
+              <span className="font-bold">English</span>
+              <p className="text-[11px] text-teal-700/80">Standard notifications for all dispatches</p>
+            </div>
+            <span className="text-[10px] text-teal-800 bg-teal-100/80 px-2.5 py-1 rounded-full font-semibold border border-teal-200">
+              Default
+            </span>
           </div>
         </div>
 

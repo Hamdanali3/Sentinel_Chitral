@@ -4,7 +4,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 import SiteHeader from "@/components/SiteHeader";
 import SentinelLogo from "@/components/SentinelLogo";
-import { PhoneCall, ShieldCheck, Satellite, MountainSnow, ExternalLink } from "lucide-react";
+import SentinelBotDock from "@/components/chat/SentinelBotDock";
 
 export const metadata: Metadata = {
   title: "Sentinel Chitral | Hindu Kush Early Warning & Glacier Network",
@@ -21,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="flex-1 container mx-auto px-4 py-8 sm:py-10">
             {children}
           </main>
+          <SentinelBotDock />
           <footer className="bg-[#05181E] text-slate-400 py-12 border-t border-teal-950 text-xs">
             <div className="container mx-auto px-4 space-y-8">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-teal-900/60">
