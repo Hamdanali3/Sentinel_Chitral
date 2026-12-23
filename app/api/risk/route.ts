@@ -1,17 +1,9 @@
 import { NextResponse } from "next/server";
-import { getErrorMessage } from "@/lib/errors";
-import { getCurrentRisks } from "@/lib/risk";
+import { getOutlook } from "@/lib/live";
 
-export const dynamic = "force-dynamic";
-
+/** GET /api/risk: today's level and the outlook for every valley, straight from the model. */
 export async function GET() {
-  try {
-    return NextResponse.json(await getCurrentRisks());
-  } catch (error: unknown) {
-    console.error("[risk] Error:", error);
-    return NextResponse.json(
-      { error: "Current risk data is temporarily unavailable.", detail: getErrorMessage(error) },
-      { status: 503 }
-    );
-  }
+  const outlook = await getOutlook();
+  if (!outlook) return NextResponse.json({ error: "No weather forecast covers today, so no risk level can be given." }, { status: 503 });
+  return NextResponse.json(outlook);
 }

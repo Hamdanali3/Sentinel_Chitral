@@ -17,3 +17,6 @@ export const PLACES: Record<Valley, { district: "Upper Chitral" | "Lower Chitral
   Torkhow: { district: "Upper Chitral", covers: "Torkhow, Mulkhow and Tirich down to the Mastuj river, including Rech and Shagram." },
   Golain: { district: "Lower Chitral", covers: "Golain Gol down to the Chitral River, including the hydropower intake." },
 };
+
+/** "ShishiKoh" in the data files is "Shishi Koh" on the page. */
+export const siteName = (site: string) => site.replace(/([a-z])([A-Z])/g, "$1 $2");

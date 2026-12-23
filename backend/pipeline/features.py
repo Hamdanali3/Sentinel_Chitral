@@ -12,7 +12,7 @@ WARM_CAP = 3.0  # degrees above usual; hotter weeks count as 3, because the trai
 
 def normals(daily: pd.DataFrame) -> dict:
     """What is usual at this site, from the training years only."""
-    temp = daily["temp_mean_c"].groupby(np.minimum(daily.index.dayofyear, 365)).mean()
+    temp = daily["temp_mean_c"].groupby(np.minimum(daily.index.day_of_year, 365)).mean()
     smooth = pd.concat([temp] * 3).rolling(31, center=True).mean().iloc[365:730]
     two = daily["rain_mm"].rolling(2).sum()
     return {
@@ -24,7 +24,7 @@ def normals(daily: pd.DataFrame) -> dict:
 
 def compute(daily: pd.DataFrame, normal: dict) -> pd.DataFrame:
     """Rows with fewer than 30 days of history before them come out as NaN: the model needs that history."""
-    doy = daily.index.dayofyear.to_numpy()
+    doy = daily.index.day_of_year.to_numpy()
     usual = np.array(normal["temp_by_day"])[np.minimum(doy, 365) - 1]
     temp, rain = daily["temp_mean_c"], daily["rain_mm"]
     warm = (temp - usual).rolling(7).mean().clip(0, WARM_CAP)

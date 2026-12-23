@@ -9,7 +9,8 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${port}` },
   projects: [
     { name: "unit", testMatch: "engine.test.ts" },
-    { name: "site", testMatch: "site.test.ts" },
+    // full Chromium: the headless shell refuses notifications, which one test needs
+    { name: "site", testMatch: "site.test.ts", use: { channel: "chromium" } },
   ],
   // the browser tests need a build first: npm run build
   webServer: process.argv.some((a) => a.includes("unit")) ? undefined : { command: `npx next start -p ${port}`, port, reuseExistingServer: true },

@@ -29,6 +29,7 @@ export type Metrics = {
   plainAccuracyIfAlwaysNoFlood: number;
   reliability: { predicted: string; days: number; meanPredictedPct: number; observedPct: number }[];
   testFloods: { date: string; site: string; chance: number; level: Level }[];
+  firstVersion: Scores;
 };
 export type LiveCheck = { from: string; to: string; floods: number; auc: number; levels: Record<string, LevelResult> };
 export type Lake = {

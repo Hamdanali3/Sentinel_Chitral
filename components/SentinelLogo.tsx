@@ -1,5 +1,3 @@
-import React from "react";
-
 interface SentinelLogoProps {
   className?: string;
   size?: "sm" | "md" | "lg" | "xl";
@@ -7,24 +5,19 @@ interface SentinelLogoProps {
   lightText?: boolean;
 }
 
+const PIXELS = { sm: 32, md: 40, lg: 52, xl: 72 };
+const TEXT = { sm: "text-base", md: "text-xl", lg: "text-2xl", xl: "text-3xl" };
+
 export default function SentinelLogo({
   className = "",
   size = "md",
   showText = true,
   lightText = true,
 }: SentinelLogoProps) {
-  const pixelSizes = {
-    sm: 32,
-    md: 40,
-    lg: 52,
-    xl: 72,
-  };
-
-  const px = pixelSizes[size];
+  const px = PIXELS[size];
 
   return (
     <div className={`inline-flex items-center gap-3 select-none ${className}`}>
-      {/* Handcrafted Natural Vector Emblem */}
       <div className="relative shrink-0 flex items-center justify-center">
         <svg
           width={px}
@@ -32,7 +25,7 @@ export default function SentinelLogo({
           viewBox="0 0 64 64"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="transition-transform duration-300 hover:scale-105"
+          aria-hidden="true"
         >
           <defs>
             {/* Mountain rock gradient */}
@@ -77,7 +70,7 @@ export default function SentinelLogo({
             stroke="url(#scArc)"
             strokeWidth="1.75"
             strokeDasharray="4 2"
-            className="opacity-70 animate-[spin_60s_linear_infinite]"
+            className="opacity-70"
           />
           <circle
             cx="32"
@@ -142,43 +135,14 @@ export default function SentinelLogo({
             opacity="0.85"
           />
 
-          {/* Real-time Telemetry Sentinel Beacon (Peak Apex Pulse) */}
           <circle cx="27" cy="19" r="2" fill="#F59E0B" />
-          <circle
-            cx="27"
-            cy="19"
-            r="4.5"
-            stroke="#F59E0B"
-            strokeWidth="1"
-            className="animate-ping opacity-75"
-          />
         </svg>
       </div>
 
-      {/* Brand Typography */}
       {showText && (
-        <div className="flex flex-col text-left leading-none">
-          <span
-            className={`font-black tracking-tight font-sans ${
-              size === "sm"
-                ? "text-base"
-                : size === "md"
-                ? "text-lg sm:text-xl"
-                : size === "lg"
-                ? "text-2xl"
-                : "text-3xl"
-            } ${lightText ? "text-white" : "text-[#0F4C5C]"}`}
-          >
-            Sentinel<span className="text-amber-400 font-extrabold ml-1">Chitral</span>
-          </span>
-          <span
-            className={`text-[9px] uppercase tracking-[0.2em] font-semibold mt-1 hidden sm:block ${
-              lightText ? "text-teal-200/90" : "text-teal-800"
-            }`}
-          >
-            Hindu Kush Flood & Glacier Network
-          </span>
-        </div>
+        <span className={`font-bold leading-none tracking-tight ${TEXT[size]} ${lightText ? "text-white" : "text-brand"}`}>
+          Sentinel Chitral
+        </span>
       )}
     </div>
   );

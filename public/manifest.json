@@ -1,10 +1,10 @@
 {
   "name": "Sentinel Chitral",
   "short_name": "Sentinel",
-  "description": "Glacial Flood Early Warning System",
+  "description": "Daily flood risk for eight valleys in Chitral",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#F6F8F7",
   "theme_color": "#0F4C5C",
   "icons": [
     {

@@ -1,323 +1,149 @@
-"use client";
-
-import React, { useEffect, useState, use } from "react";
+import { ArrowDown, ArrowUp } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ValleyRisk, HistoryPoint } from "@/lib/risk";
-import RiskTrendChart from "@/components/RiskTrendChart";
-import { useLanguage } from "@/lib/i18n/LanguageContext";
-import {
-  ShieldAlert,
-  AlertTriangle,
-  Eye,
-  ShieldCheck,
-  ArrowLeft,
-  MapPin,
-  Clock,
-  Droplets,
-  MountainSnow,
-  Thermometer,
-  CloudRain,
-  PhoneCall,
-  BellRing,
-  Activity,
-  Layers,
-  ChevronRight,
-} from "lucide-react";
+import { notFound } from "next/navigation";
+import DayChart, { type ChartDay } from "@/components/DayChart";
+import { LevelBadge } from "@/components/Level";
+import ReliefMap from "@/components/ReliefMap";
+import ReplayForm from "@/components/ReplayForm";
+import { getCatchments, getEvents, getLakes, getModel, getWeather } from "@/lib/data";
+import { dayOfYear } from "@/lib/engine";
+import { getOutlook } from "@/lib/live";
+import { getRelief } from "@/lib/relief";
+import { comparedToAverage, eventDate, LEVEL_ADVICE, LEVEL_MEANING, longDate, chanceText, pakistanTime, reasons, shortDate } from "@/lib/text";
+import { PLACES, VALLEYS, type Level, type Valley } from "@/lib/valleys";
 
-const RISK_THEMES: Record<
-  string,
-  {
-    bg: string;
-    border: string;
-    text: string;
-    badgeBg: string;
-    badgeText: string;
-    icon: React.ElementType;
-  }
-> = {
-  Danger: {
-    bg: "bg-red-50/80",
-    border: "border-red-300",
-    text: "text-red-950",
-    badgeBg: "bg-red-600",
-    badgeText: "text-white",
-    icon: ShieldAlert,
-  },
-  Warning: {
-    bg: "bg-orange-50/80",
-    border: "border-orange-300",
-    text: "text-orange-950",
-    badgeBg: "bg-orange-600",
-    badgeText: "text-white",
-    icon: AlertTriangle,
-  },
-  Watch: {
-    bg: "bg-amber-50/80",
-    border: "border-amber-300",
-    text: "text-amber-950",
-    badgeBg: "bg-amber-500",
-    badgeText: "text-slate-950 font-bold",
-    icon: Eye,
-  },
-  Low: {
-    bg: "bg-emerald-50/80",
-    border: "border-emerald-300",
-    text: "text-emerald-950",
-    badgeBg: "bg-emerald-600",
-    badgeText: "text-white",
-    icon: ShieldCheck,
-  },
+export const revalidate = 1800;
+export const generateStaticParams = () => VALLEYS.map((v) => ({ id: v.toLowerCase() }));
+
+type Props = { params: Promise<{ id: string }> };
+const find = async (params: Props["params"]) => {
+  const { id } = await params;
+  return VALLEYS.find((v) => v.toLowerCase() === decodeURIComponent(id).toLowerCase());
 };
 
-export default function ValleyDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = use(params);
-  const decodedId = decodeURIComponent(id);
-  const { t } = useLanguage();
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const valley = await find(params);
+  return valley ? { title: `${valley} flood risk`, description: `Flood risk in ${valley}, Chitral, for today and the coming days, with the reasons and past floods.` } : {};
+}
 
-  const [valley, setValley] = useState<ValleyRisk | null>(null);
-  const [history, setHistory] = useState<HistoryPoint[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetch(`/api/valleys/${encodeURIComponent(decodedId)}`)
-      .then(async (res) => {
-        if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          throw new Error(errData.error || "Failed to load valley");
-        }
-        return res.json();
-      })
-      .then((data) => {
-        setValley(data.detail);
-        setHistory(data.history || []);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error("Error loading valley:", err);
-        setError(err instanceof Error ? err.message : "Error loading valley");
-        setLoading(false);
-      });
-  }, [decodedId]);
-
-  if (loading) {
-    return (
-      <div className="max-w-4xl mx-auto py-20 flex flex-col items-center justify-center space-y-4">
-        <div className="w-10 h-10 border-4 border-teal-600 border-t-transparent rounded-full animate-spin" />
-        <p className="text-gray-500 font-semibold text-sm">
-          Loading {decodedId} glacial lake telemetry and risk assessment…
-        </p>
-      </div>
-    );
-  }
-
-  if (error || !valley) {
-    return (
-      <div className="max-w-xl mx-auto py-16 text-center space-y-5 bg-white p-8 rounded-3xl border border-gray-200 shadow-sm">
-        <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto">
-          <MountainSnow size={32} />
-        </div>
-        <h1 className="text-2xl font-black text-gray-900">Valley Advisory Not Found</h1>
-        <p className="text-gray-500 text-sm leading-relaxed">
-          Could not find monitoring records for &quot;{decodedId}&quot;. Please return to the live district map.
-        </p>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 bg-[#0F4C5C] text-white px-6 py-3 rounded-full font-bold hover:bg-teal-800 transition text-sm shadow"
-        >
-          <ArrowLeft size={16} />
-          <span>Return to Live Map</span>
-        </Link>
-      </div>
-    );
-  }
-
-  const theme = RISK_THEMES[valley.riskLevel] || RISK_THEMES.Low;
-  const Icon = theme.icon;
-  const translatedLevel = t.riskLevels[valley.riskLevel] || valley.riskLevel;
+export default async function ValleyPage({ params }: Props) {
+  const valley = await find(params);
+  if (!valley) notFound();
+  const [outlook, model, map, catchments, events, lakes, weather] = await Promise.all([
+    getOutlook(), getModel(), getRelief(), getCatchments(), getEvents(), getLakes(), getWeather(valley),
+  ]);
+  const { width, height, shapes } = map;
+  const now = outlook?.valleys.find((v) => v.id === valley);
+  const land = catchments.features.find((f) => f.id === valley)!.properties;
+  const floods = events.filter((e) => e.valley === valley).toReversed();
+  const above = lakes.lakes.filter((l) => l.valley === valley);
+  const usual = model.normals[valley].temp_by_day;
+  const days: ChartDay[] = now?.days.map((d) => ({
+    date: d.date, label: longDate(d.date), chance: d.chance, chanceText: chanceText(d.chance), level: d.level, rain: d.rain, temp: d.temp,
+    usual: usual[Math.min(dayOfYear(d.date), 365) - 1],
+  })) ?? [];
+  const why = now ? reasons(now.today) : [];
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 pb-12">
-      {/* Navigation Breadcrumb */}
-      <div className="flex items-center justify-between flex-wrap gap-2 text-xs font-semibold text-gray-500">
-        <Link
-          href="/"
-          className="hover:text-teal-800 transition flex items-center gap-1.5 text-teal-700"
-        >
-          <ArrowLeft size={14} />
-          <span>Back to Live District Map</span>
-        </Link>
-        <span className="flex items-center gap-1 text-gray-400 font-mono">
-          <MapPin size={12} className="text-teal-600" />
-          <span>[{valley.coordinates[0].toFixed(3)}°E, {valley.coordinates[1].toFixed(3)}°N]</span>
-        </span>
+    <div className="wrap pt-6">
+      <p><Link href="/" className="link text-base">All valleys</Link></p>
+      <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+        <div>
+          <h1>{valley}</h1>
+          <p className="mt-2 text-soft">{PLACES[valley].covers}</p>
+          {now && outlook ? (
+            <>
+              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <LevelBadge level={now.today.level} large />
+                <p className="text-xl">today, {longDate(outlook.today)}</p>
+              </div>
+              <p className="mt-3 text-lg">{LEVEL_MEANING[now.today.level]}</p>
+              <p className="mt-2">The chance of a flood today is {chanceText(now.today.chance)}. That is {comparedToAverage(now.today.timesUsual)}.</p>
+              {now.peak.level !== now.today.level && <p className="mt-2 font-semibold">It rises to {now.peak.level} on {longDate(now.peak.date)}.</p>}
+              {why.length > 0 && (
+                <>
+                  <h2 className="mt-8">Why</h2>
+                  <ul className="mt-3 space-y-2">
+                    {why.map((r) => (
+                      <li key={r.text} className="flex gap-3">
+                        {r.raises ? <ArrowUp className="mt-1 size-5 shrink-0 text-danger" aria-label="Raises the risk:" /> : <ArrowDown className="mt-1 size-5 shrink-0 text-low" aria-label="Lowers the risk:" />}
+                        {r.text}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <h2 className="mt-8">What to do</h2>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5">{LEVEL_ADVICE[now.today.level].map((a) => <li key={a}>{a}</li>)}</ul>
+            </>
+          ) : (
+            <p className="mt-6 text-lg">No weather forecast covers today, so no level is shown. Watch the stream and follow PDMA announcements on 1700.</p>
+          )}
+        </div>
+        <div>
+          <ReliefMap width={width} height={height} shapes={shapes} focus={valley} levels={now && ({ [valley]: now.today.level } as Record<Valley, Level>)} />
+          <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-base">
+            {[
+              ["Land draining here", `${land.areaKm2.toLocaleString("en-GB")} km²`],
+              ["Highest point", `${land.maxElevation.toLocaleString("en-GB")} m`],
+              ["Mouth of the valley", `${land.mouthElevation.toLocaleString("en-GB")} m`],
+              ["Above 4,000 m", `${land.above4000Pct}% of the land`],
+            ].map(([k, v]) => <div key={k}><dt className="text-soft">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
+          </dl>
+        </div>
       </div>
 
-      {/* Main Header Card */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/90 shadow-sm space-y-5">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div className="space-y-1">
-            <span className="text-[11px] uppercase tracking-wider font-extrabold text-teal-800 bg-teal-50 border border-teal-200/60 px-3 py-1 rounded-md inline-block">
-              Chitral Drainage Corridor
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-black text-[#0F4C5C] tracking-tight">
-              {valley.name}
-            </h1>
-            <p className="text-xs text-gray-400 flex items-center gap-1.5 pt-0.5">
-              <Clock size={12} />
-              <span>Last Sentinel pass: {new Date(valley.updatedAt).toLocaleString()}</span>
+      {now && outlook && (
+        <section className="mt-14">
+          <h2>The past two weeks and the days ahead</h2>
+          <p className="mt-2 text-base text-soft">Measured weather up to {shortDate(outlook.observedUntil)}, then the ECMWF forecast{outlook.source === "live" ? "" : ` from ${pakistanTime(outlook.updated)}`}.</p>
+          <h3 className="mt-6">Chance of a flood each day</h3>
+          <DayChart kind="chance" days={days} today={outlook.today} thresholds={model.thresholds} />
+          <div className="mt-6 grid gap-8 md:grid-cols-2">
+            <div><h3>Rain, mm a day</h3><DayChart kind="rain" days={days} today={outlook.today} /></div>
+            <div><h3>Mean temperature, with the usual value dashed</h3><DayChart kind="temp" days={days} today={outlook.today} /></div>
+          </div>
+          <details className="mt-4">
+            <summary className="link cursor-pointer">Show the numbers as a table</summary>
+            <div className="mt-3 overflow-x-auto">
+              <table className="table">
+                <thead><tr><th>Day</th><th>Level</th><th>Chance</th><th>Rain</th><th>Mean temperature</th></tr></thead>
+                <tbody>{days.map((d) => <tr key={d.date}><td>{shortDate(d.date)}</td><td>{d.level}</td><td>{d.chanceText}</td><td>{d.rain.toFixed(1)} mm</td><td>{d.temp.toFixed(1)} °C</td></tr>)}</tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      )}
+
+      <section className="mt-14 grid gap-12 md:grid-cols-2">
+        <div>
+          <h2>Floods on record</h2>
+          {floods.length ? (
+            <ul className="mt-4 space-y-4">
+              {floods.map((e) => (
+                <li key={`${e.date}${e.summary}`}>
+                  <p className="font-semibold">{eventDate(e.date)}</p>
+                  <p>{e.summary}. {e.url ? <a className="link text-base" href={e.url} rel="noreferrer" target="_blank">{e.source}</a> : <span className="text-base text-soft">{e.source}</span>}</p>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="mt-3">No flood in this valley was found in the reports this site uses.</p>}
+        </div>
+        <div className="space-y-12">
+          <div>
+            <h2>Check a past day</h2>
+            <p className="mb-4 mt-2">See what the model says for any day since 2000, from the weather measured then.</p>
+            <ReplayForm valley={valley} first={weather[29].date} last={weather.at(-1)!.date} start={floods.find((f) => f.usedForModel)?.date ?? weather.at(-1)!.date} />
+          </div>
+          <div>
+            <h2>High lakes above the valley</h2>
+            <p className="mt-2">
+              {above.length ? <>{above.length} {above.length === 1 ? "lake is" : "lakes are"} measured from satellite images each summer. <Link href="/glaciers" className="link">See how they have changed</Link></> : "No lake here is large enough to measure reliably from the satellite images used."}
             </p>
           </div>
-
-          <div className="flex items-center gap-2">
-            <span
-              className={`px-4 py-2 rounded-2xl font-black text-xs sm:text-sm tracking-wide shadow-xs flex items-center gap-2 ${theme.badgeBg} ${theme.badgeText}`}
-            >
-              <Icon size={16} className="shrink-0 stroke-[2.5]" />
-              <span>{translatedLevel.toUpperCase()} RISK</span>
-            </span>
-          </div>
         </div>
-
-        {/* Advisory Banner */}
-        <div className={`p-5 rounded-2xl border ${theme.bg} ${theme.border} ${theme.text} space-y-2`}>
-          <div className="flex items-center gap-2 font-bold text-sm">
-            <Icon size={16} className="shrink-0" />
-            <span>Safety &amp; Mountain Route Advisory:</span>
-          </div>
-          <p className="text-xs sm:text-sm leading-relaxed">
-            {valley.advisory || valley.description}
-          </p>
-        </div>
-      </div>
-
-      {/* Telemetry Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-gray-200/90 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-teal-700">
-            <span className="text-xs text-gray-400 font-semibold">NDWI Water Index</span>
-            <Droplets size={16} />
-          </div>
-          <div className="mt-2">
-            <span className="text-2xl font-black text-teal-800 font-mono">
-              {valley.telemetry?.ndwi_index ?? "0.08"}
-            </span>
-            <span className="text-[10px] text-gray-400 block mt-0.5">Sentinel-2 reflectance</span>
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-gray-200/90 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-[#0F4C5C]">
-            <span className="text-xs text-gray-400 font-semibold">Lake Surface Area</span>
-            <MountainSnow size={16} />
-          </div>
-          <div className="mt-2">
-            <span className="text-2xl font-black text-[#0F4C5C] font-mono">
-              {valley.telemetry?.water_area_ha ? `${valley.telemetry.water_area_ha} ha` : "—"}
-            </span>
-            <span className="text-[10px] text-gray-400 block mt-0.5">Glacial perimeter</span>
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-gray-200/90 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-amber-600">
-            <span className="text-xs text-gray-400 font-semibold">Alpine Temperature</span>
-            <Thermometer size={16} />
-          </div>
-          <div className="mt-2">
-            <span className="text-2xl font-black text-amber-600 font-mono">
-              {valley.telemetry ? `${valley.telemetry.temperature_c}°C` : "—"}
-            </span>
-            <span className="text-[10px] text-gray-400 block mt-0.5">Thermal melt index</span>
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-gray-200/90 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-blue-600">
-            <span className="text-xs text-gray-400 font-semibold">24h Precipitation</span>
-            <CloudRain size={16} />
-          </div>
-          <div className="mt-2">
-            <span className="text-2xl font-black text-blue-600 font-mono">
-              {valley.telemetry ? `${valley.telemetry.rainfall_24h_mm} mm` : "0.0 mm"}
-            </span>
-            <span className="text-[10px] text-gray-400 block mt-0.5">Rainfall &amp; runoff</span>
-          </div>
-        </div>
-      </div>
-
-      {/* 30-Day Historical Trend Graph */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/90 shadow-sm space-y-4">
-        <div>
-          <h2 className="text-xl font-black text-gray-900 tracking-tight">
-            {t.details.recentTrend}
-          </h2>
-          <p className="text-xs text-gray-500 mt-0.5">
-            Derived from 5-day Copernicus Sentinel-2 passes correlated with automated meteorological telemetry.
-          </p>
-        </div>
-        <RiskTrendChart history={history} />
-      </div>
-
-      {/* Emergency Assistance & Contacts */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200/90 shadow-sm space-y-5">
-        <div>
-          <h2 className="text-xl font-black text-red-700 flex items-center gap-2">
-            <PhoneCall size={20} className="text-red-600" />
-            <span>{t.details.emergencyContacts}</span>
-          </h2>
-          <p className="text-xs text-gray-500 mt-1">
-            {t.details.emergencyDesc}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <div className="p-4 bg-red-50/70 border border-red-200 rounded-2xl space-y-1">
-            <span className="text-xs font-bold text-red-800 block">PDMA KP Disaster Control Room</span>
-            <span className="text-2xl font-black text-red-700 font-mono block">1700</span>
-            <span className="text-[11px] text-red-600 block">24/7 Provincial Early Warning Center</span>
-          </div>
-
-          <div className="p-4 bg-red-50/70 border border-red-200 rounded-2xl space-y-1">
-            <span className="text-xs font-bold text-red-800 block">Rescue 1122 Chitral Headquarters</span>
-            <span className="text-2xl font-black text-red-700 font-mono block">1122</span>
-            <span className="text-[11px] text-red-600 block">0943-412952 (Rapid Response)</span>
-          </div>
-
-          <div className="p-4 bg-red-50/70 border border-red-200 rounded-2xl space-y-1">
-            <span className="text-xs font-bold text-red-800 block">Chitral Police / District Levies</span>
-            <span className="text-2xl font-black text-red-700 font-mono block">15</span>
-            <span className="text-[11px] text-red-600 block">0943-412122 (Roads &amp; Passes)</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Subscribe Banner */}
-      <div className="bg-gradient-to-r from-teal-900 to-[#0F4C5C] text-white p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-5 shadow-xl border border-teal-500/20">
-        <div className="space-y-1 text-center sm:text-left">
-          <div className="inline-flex items-center gap-1.5 text-amber-300 text-xs font-bold uppercase">
-            <BellRing size={14} />
-            <span>Automated Early Warning Delivery</span>
-          </div>
-          <h3 className="text-xl sm:text-2xl font-black">
-            Get instant push alerts for {valley.name}
-          </h3>
-          <p className="text-teal-100 text-xs sm:text-sm max-w-lg leading-relaxed">
-            Receive automated SMS, WhatsApp, and Web Push notifications in English if water thresholds trigger a Warning or Danger alert.
-          </p>
-        </div>
-
-        <Link
-          href="/subscribe"
-          className="shrink-0 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-6 py-3 rounded-full text-xs sm:text-sm shadow-md transition-transform hover:scale-105"
-        >
-          Subscribe to Alerts
-        </Link>
-      </div>
+      </section>
     </div>
   );
 }
