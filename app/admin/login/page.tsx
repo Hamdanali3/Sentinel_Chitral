@@ -45,7 +45,7 @@ export default function SignInPage() {
   return (
     <div className="wrap pt-10">
       <form onSubmit={signIn} className="mx-auto max-w-sm space-y-5">
-        <h1 className="!text-3xl">Operator sign-in</h1>
+        <h1>Operator sign-in</h1>
         <p role="alert" className="text-danger-ink empty:hidden">{error}</p>
         <div><label htmlFor="email" className="label">Email</label><input id="email" name="email" type="email" autoComplete="username" required className="field" /></div>
         <div><label htmlFor="password" className="label">Password</label><input id="password" name="password" type="password" autoComplete="current-password" required className="field" /></div>
