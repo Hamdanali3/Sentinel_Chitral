@@ -4,8 +4,12 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { firebaseReady, getFirebase } from "@/lib/firebase";
 
+// Firebase says which of the two was wrong unless the project hides it; people are told the same either way.
+const WRONG = "The email or password is wrong.";
 const REASONS: Record<string, string> = {
-  "auth/invalid-credential": "The email or password is wrong.",
+  "auth/invalid-credential": WRONG,
+  "auth/wrong-password": WRONG,
+  "auth/user-not-found": WRONG,
   "auth/invalid-email": "The email address is not complete.",
   "auth/user-disabled": "This account is switched off.",
   "auth/too-many-requests": "Too many tries. Wait a few minutes, then try again.",

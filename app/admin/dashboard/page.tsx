@@ -30,7 +30,7 @@ export default async function DashboardPage() {
               <div className="mt-2 overflow-x-auto">
                 <table className="table">
                   <thead><tr><th>Valley</th><th>Today</th><th>Chance today</th><th>Highest ahead</th></tr></thead>
-                  <tbody>{outlook.valleys.map((v) => <tr key={v.id}><td className="font-semibold">{v.id}</td><td><LevelBadge level={v.today.level} /></td><td>{chanceText(v.today.chance)}</td><td>{v.peak.level}, {shortDate(v.peak.date)}</td></tr>)}</tbody>
+                  <tbody>{outlook.valleys.map((v) => <tr key={v.id}><td className="font-semibold">{v.id}</td><td><LevelBadge level={v.today.level} /></td><td>{chanceText(v.today.chance)}</td><td>{v.peak.level === "Low" ? "Low throughout" : `${v.peak.level}, ${shortDate(v.peak.date)}`}</td></tr>)}</tbody>
                 </table>
               </div>
             </>
