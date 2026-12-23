@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { sendAlert } from "@/lib/alerts";
 import { adminDb } from "@/lib/firebaseAdmin";
 import { getOutlook } from "@/lib/live";
-import { addDays } from "@/lib/engine";
+import { addDays, isFresh } from "@/lib/engine";
 import { longDate } from "@/lib/text";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +19,8 @@ function allowed(request: Request) {
 export async function GET(request: Request) {
   if (!allowed(request)) return Response.json({ error: "Not allowed." }, { status: 401 });
   const outlook = await getOutlook();
-  if (outlook?.source !== "live") return Response.json({ error: "No live forecast, so no alert was sent." }, { status: 503 });
+  // The bundled ECMWF forecast is renewed every morning, so it serves when the live service refuses.
+  if (!outlook || !isFresh(outlook.updated)) return Response.json({ error: "No fresh forecast, so no alert was sent." }, { status: 503 });
   const until = addDays(outlook.today, 1);
   const sent: object[] = [];
   for (const valley of outlook.valleys) {
@@ -36,5 +37,5 @@ export async function GET(request: Request) {
     sent.push({ valley: valley.id, date: day.date, ...(await sendAlert({ valley: valley.id, riskLevel: "Danger", message, sentBy: "Automatic check" })) });
   }
   if (sent.length) revalidatePath("/");
-  return Response.json({ checked: outlook.today, sent });
+  return Response.json({ checked: outlook.today, forecast: outlook.updated, sent });
 }

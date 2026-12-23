@@ -99,3 +99,7 @@ export function predict(days: Day[], model: Model, normal: Normals): Prediction[
   }
   return out;
 }
+
+const FRESH_HOURS = 36;
+/** Whether a forecast is new enough to alert people without a person checking it first. */
+export const isFresh = (made: string, now = Date.now()) => Math.abs(now - Date.parse(made)) <= FRESH_HOURS * 3_600_000;

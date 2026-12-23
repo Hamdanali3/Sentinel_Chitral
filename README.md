@@ -73,8 +73,9 @@ password), Firestore and Cloud Messaging. Firestore collections:
 
 Only the server reads and writes these, so the Firestore rules can refuse all access from browsers.
 
-With `CRON_SECRET` set, `/api/cron/alerts` runs once a day (`vercel.json`) and alerts a valley when the live forecast
-puts it at Danger today or tomorrow.
+With `CRON_SECRET` set, `/api/cron/alerts` runs once a day (`vercel.json`) and alerts a valley when the forecast
+puts it at Danger today or tomorrow. It uses the live forecast, or the saved one when the live service refuses. It sends
+nothing on a forecast more than 36 hours old.
 
 ## Python service
 

@@ -19,7 +19,7 @@ export type Outlook = {
   today: string;
   /** Where the days after the last observation come from. */
   source: "live" | "bundled";
-  /** When the weather forecast was made or fetched, ISO time. */
+  /** When the live forecast was read, or when the bundled one was made, ISO time. */
   updated: string;
   observedUntil: string;
   valleys: ValleyOutlook[];
@@ -50,7 +50,7 @@ function toDays(hourly: Hourly, fix: Corrections[string]): Day[] {
 }
 
 /** The newest ECMWF forecast from Open-Meteo, or null when it cannot be reached. */
-async function fetchForecast(): Promise<Record<Valley, Day[]> | null> {
+async function fetchForecast(): Promise<{ read: string; days: Record<Valley, Day[]> } | null> {
   const list = (pick: 0 | 1) => VALLEYS.map((v) => POINTS[v][pick]).join(",");
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${list(1)}&longitude=${list(0)}` +
     `&elevation=${VALLEYS.map(() => "nan").join(",")}&hourly=temperature_2m,precipitation&models=ecmwf_ifs025` +
@@ -60,7 +60,9 @@ async function fetchForecast(): Promise<Record<Valley, Day[]> | null> {
     if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
     const places = (await response.json()) as { hourly: Hourly }[];
     const fixes = await getCorrections();
-    return Object.fromEntries(VALLEYS.map((v, i) => [v, toDays(places[i].hourly, fixes[v])])) as Record<Valley, Day[]>;
+    // the reply may come from the cache, so its own date says when it was read
+    const read = new Date(response.headers.get("date") ?? Date.now()).toISOString();
+    return { read, days: Object.fromEntries(VALLEYS.map((v, i) => [v, toDays(places[i].hourly, fixes[v])])) as Record<Valley, Day[]> };
   } catch (error) {
     console.warn("[live] forecast not reachable, using the bundled one:", error instanceof Error ? error.message : error);
     return null;
@@ -91,12 +93,12 @@ export const getOutlook = cache(async (): Promise<Outlook | null> => {
   if (forecast) {
     const joined = (v: Valley) => {
       const observed = bundled(v).filter((d) => d.date <= file.observedUntil);
-      const later = forecast[v].filter((d) => d.date > file.observedUntil);
+      const later = forecast.days[v].filter((d) => d.date > file.observedUntil);
       // an old bundle leaves a gap before the forecast begins; the forecast archive then covers the history itself
       const follows = later[0]?.date === addDays(file.observedUntil, 1) && observed.length >= HISTORY_DAYS;
-      return follows ? [...observed, ...later] : forecast[v];
+      return follows ? [...observed, ...later] : forecast.days[v];
     };
-    const live = collect(joined, "live", new Date().toISOString());
+    const live = collect(joined, "live", forecast.read);
     if (live) return live;
   }
   return collect(bundled, "bundled", file.forecastRun);

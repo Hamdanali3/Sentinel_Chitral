@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { parseCsv } from "../lib/csv";
-import { predict, type Day, type Model } from "../lib/engine";
+import { isFresh, predict, type Day, type Model } from "../lib/engine";
 import { auc, evaluate } from "../lib/evaluate";
 import type { Valley } from "../lib/valleys";
 
@@ -71,4 +71,11 @@ test("ranks floods against calm days correctly", () => {
   const r = (chance: number, flood: boolean) => ({ chance, flood });
   expect(auc([r(0.9, true), r(0.1, false), r(0.9, false)])).toBe(0.75);
   expect(auc([r(0.9, true)])).toBeNull();
+});
+
+test("an old forecast is not fresh enough to alert on", () => {
+  const now = Date.parse("2026-08-02T02:00:00Z");
+  expect(isFresh("2026-08-01T00:00Z", now)).toBe(true);
+  expect(isFresh("2026-07-31T12:00Z", now)).toBe(false);
+  expect(isFresh("not a date", now)).toBe(false);
 });
