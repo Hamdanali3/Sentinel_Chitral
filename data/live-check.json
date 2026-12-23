@@ -1,0 +1,29 @@
+{
+ "from": "2024-03-15",
+ "to": "2026-12-17",
+ "floods": 25,
+ "auc": 0.844,
+ "levels": {
+  "Watch": {
+   "floodsCaught": 20,
+   "floods": 25,
+   "alertDaysPct": 22.5,
+   "alertDaysSummerPct": 66.3,
+   "timesMoreLikely": 3.5
+  },
+  "Warning": {
+   "floodsCaught": 13,
+   "floods": 25,
+   "alertDaysPct": 11.8,
+   "alertDaysSummerPct": 39.0,
+   "timesMoreLikely": 4.4
+  },
+  "Danger": {
+   "floodsCaught": 6,
+   "floods": 25,
+   "alertDaysPct": 2.8,
+   "alertDaysSummerPct": 10.0,
+   "timesMoreLikely": 8.4
+  }
+ }
+}

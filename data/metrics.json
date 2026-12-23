@@ -1,0 +1,291 @@
+{
+ "split": {
+  "rule": "oldest 80% of days for training, newest 20% for testing",
+  "testStart": "2023-07-28",
+  "train": {
+   "from": "2010-01-01",
+   "to": "2023-07-27",
+   "siteDays": 69132,
+   "floods": 62
+  },
+  "test": {
+   "from": "2023-07-28",
+   "to": "2026-12-17",
+   "siteDays": 17247,
+   "floods": 25
+  }
+ },
+ "crossValidation": {
+  "auc": 0.932,
+  "levels": {
+   "Watch": {
+    "floodsCaught": 46,
+    "floods": 62,
+    "alertDaysPct": 10.3,
+    "alertDaysSummerPct": 32.5,
+    "timesMoreLikely": 7.1
+   },
+   "Warning": {
+    "floodsCaught": 31,
+    "floods": 62,
+    "alertDaysPct": 3.0,
+    "alertDaysSummerPct": 9.7,
+    "timesMoreLikely": 16.3
+   },
+   "Danger": {
+    "floodsCaught": 13,
+    "floods": 62,
+    "alertDaysPct": 0.5,
+    "alertDaysSummerPct": 1.6,
+    "timesMoreLikely": 44.3
+   }
+  }
+ },
+ "forwardCheck": {
+  "from": "2016-01-01",
+  "to": "2023-07-27",
+  "floods": 38,
+  "auc": 0.933,
+  "aucSummer": 0.832,
+  "seasonAuc": 0.883,
+  "seasonAucSummer": 0.589
+ },
+ "test": {
+  "auc": 0.908,
+  "aucSummer": 0.704,
+  "averagePrecision": 0.0108,
+  "aucRange": [
+   0.866,
+   0.942
+  ],
+  "brier": 0.00149,
+  "levels": {
+   "Watch": {
+    "floodsCaught": 22,
+    "floods": 25,
+    "alertDaysPct": 21.7,
+    "alertDaysSummerPct": 66.7,
+    "timesMoreLikely": 4.0
+   },
+   "Warning": {
+    "floodsCaught": 18,
+    "floods": 25,
+    "alertDaysPct": 10.8,
+    "alertDaysSummerPct": 36.7,
+    "timesMoreLikely": 6.6
+   },
+   "Danger": {
+    "floodsCaught": 6,
+    "floods": 25,
+    "alertDaysPct": 2.6,
+    "alertDaysSummerPct": 8.9,
+    "timesMoreLikely": 9.3
+   }
+  }
+ },
+ "firstVersion": {
+  "auc": 0.912,
+  "aucSummer": 0.72,
+  "watchSummerPct": 67.6,
+  "warningSummerPct": 31.2,
+  "dangerSummerPct": 12.5,
+  "note": "First version on the same test years, before two changes chosen on the training years."
+ },
+ "yardsticks": {
+  "season": {
+   "auc": 0.874,
+   "aucSummer": 0.734,
+   "averagePrecision": 0.0089
+  },
+  "rain": {
+   "auc": 0.811,
+   "aucSummer": 0.604,
+   "averagePrecision": 0.0057
+  }
+ },
+ "plainAccuracyIfAlwaysNoFlood": 99.86,
+ "reliability": [
+  {
+   "predicted": "under 0.05%",
+   "days": 10440,
+   "meanPredictedPct": 0.008,
+   "observedPct": 0.0
+  },
+  {
+   "predicted": "0.05-0.2%",
+   "days": 2944,
+   "meanPredictedPct": 0.114,
+   "observedPct": 0.102
+  },
+  {
+   "predicted": "0.2-0.5%",
+   "days": 1870,
+   "meanPredictedPct": 0.317,
+   "observedPct": 0.16
+  },
+  {
+   "predicted": "0.5-1%",
+   "days": 932,
+   "meanPredictedPct": 0.721,
+   "observedPct": 0.966
+  },
+  {
+   "predicted": "over 1%",
+   "days": 1061,
+   "meanPredictedPct": 2.577,
+   "observedPct": 0.943
+  }
+ ],
+ "testFloods": [
+  {
+   "date": "2024-07-15",
+   "site": "Drosh",
+   "chance": 0.00147,
+   "level": "Low"
+  },
+  {
+   "date": "2024-07-15",
+   "site": "ShishiKoh",
+   "chance": 0.0034,
+   "level": "Watch"
+  },
+  {
+   "date": "2024-07-30",
+   "site": "Reshun",
+   "chance": 0.01363,
+   "level": "Warning"
+  },
+  {
+   "date": "2024-07-30",
+   "site": "ShishiKoh",
+   "chance": 0.00881,
+   "level": "Warning"
+  },
+  {
+   "date": "2024-07-31",
+   "site": "Torkhow",
+   "chance": 0.03793,
+   "level": "Danger"
+  },
+  {
+   "date": "2024-08-03",
+   "site": "ShishiKoh",
+   "chance": 0.02571,
+   "level": "Danger"
+  },
+  {
+   "date": "2024-08-03",
+   "site": "Mastuj",
+   "chance": 0.05161,
+   "level": "Danger"
+  },
+  {
+   "date": "2024-08-03",
+   "site": "Booni",
+   "chance": 0.01197,
+   "level": "Warning"
+  },
+  {
+   "date": "2025-06-24",
+   "site": "Mastuj",
+   "chance": 0.01445,
+   "level": "Warning"
+  },
+  {
+   "date": "2025-07-08",
+   "site": "Mastuj",
+   "chance": 0.03482,
+   "level": "Danger"
+  },
+  {
+   "date": "2025-08-14",
+   "site": "Yarkhun",
+   "chance": 0.02273,
+   "level": "Danger"
+  },
+  {
+   "date": "2025-09-16",
+   "site": "Drosh",
+   "chance": 0.00731,
+   "level": "Warning"
+  },
+  {
+   "date": "2026-05-12",
+   "site": "Bumburet",
+   "chance": 0.00507,
+   "level": "Watch"
+  },
+  {
+   "date": "2026-05-12",
+   "site": "Rumbur",
+   "chance": 0.00548,
+   "level": "Warning"
+  },
+  {
+   "date": "2026-05-24",
+   "site": "Rumbur",
+   "chance": 0.01155,
+   "level": "Warning"
+  },
+  {
+   "date": "2026-05-24",
+   "site": "Bumburet",
+   "chance": 0.00801,
+   "level": "Warning"
+  },
+  {
+   "date": "2026-06-30",
+   "site": "Yarkhun",
+   "chance": 0.00149,
+   "level": "Low"
+  },
+  {
+   "date": "2026-06-30",
+   "site": "Drosh",
+   "chance": 0.00229,
+   "level": "Watch"
+  },
+  {
+   "date": "2026-07-19",
+   "site": "ShishiKoh",
+   "chance": 0.00495,
+   "level": "Watch"
+  },
+  {
+   "date": "2026-08-03",
+   "site": "Booni",
+   "chance": 0.00712,
+   "level": "Warning"
+  },
+  {
+   "date": "2026-08-03",
+   "site": "Mastuj",
+   "chance": 0.0372,
+   "level": "Danger"
+  },
+  {
+   "date": "2026-08-03",
+   "site": "Reshun",
+   "chance": 0.00628,
+   "level": "Warning"
+  },
+  {
+   "date": "2026-08-03",
+   "site": "ShishiKoh",
+   "chance": 0.00793,
+   "level": "Warning"
+  },
+  {
+   "date": "2026-08-03",
+   "site": "Lotkoh",
+   "chance": 0.00831,
+   "level": "Warning"
+  },
+  {
+   "date": "2026-08-10",
+   "site": "Drosh",
+   "chance": 0.00178,
+   "level": "Low"
+  }
+ ]
+}

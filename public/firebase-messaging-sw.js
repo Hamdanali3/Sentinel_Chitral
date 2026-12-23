@@ -1,43 +1,24 @@
-importScripts('https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js');
-importScripts('https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js');
+// Shows alerts and opens the right page. It needs no Firebase settings: the browser delivers the push by itself.
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
-// This config must be hardcoded in the service worker — env vars are not available here.
-// These are public-safe values (same ones in your frontend bundle).
-firebase.initializeApp({
-  apiKey: "AIzaSyCPscPXHR1KVfX1zJPi670v-d2_51hh2gU",
-  authDomain: "karigar-b95a2.firebaseapp.com",
-  projectId: "karigar-b95a2",
-  storageBucket: "karigar-b95a2.firebasestorage.app",
-  messagingSenderId: "1041836530715",
-  appId: "1:1041836530715:web:064d30eb04a207fced2cbe",
-  measurementId: "G-P9Y8FNK0J1"
+self.addEventListener("push", (event) => {
+  let sent = {};
+  try { sent = event.data?.json() ?? {}; } catch { /* shown with the default text */ }
+  const { title, body, link, tag } = { ...sent.notification, ...sent.data };
+  event.waitUntil(self.registration.showNotification(title || "Flood alert for Chitral", {
+    body: body || "Open the site to see which valley is affected.",
+    icon: "/icon-192x192.png",
+    badge: "/icon-192x192.png",
+    tag: tag || "sentinel-chitral",
+    renotify: true,
+    requireInteraction: true,
+    data: { link: link || "/" },
+  }));
 });
 
-const messaging = firebase.messaging();
-
-// Handle background messages (when the tab is closed or in background)
-messaging.onBackgroundMessage((payload) => {
-  console.log('[firebase-messaging-sw.js] Received background message:', payload);
-
-  const { title, body, icon } = payload.notification ?? {};
-
-  self.registration.showNotification(title ?? 'Sentinel Chitral Alert', {
-    body: body ?? 'A new warning has been issued for Chitral.',
-    icon: icon ?? '/icon-192x192.png',
-    badge: '/icon-192x192.png',
-    vibrate: [200, 100, 200],
-    data: payload.data ?? {},
-    actions: [
-      { action: 'view', title: 'View Map' },
-      { action: 'dismiss', title: 'Dismiss' },
-    ],
-  });
-});
-
-// Handle notification click
-self.addEventListener('notificationclick', (event) => {
+self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  if (event.action === 'view') {
-    event.waitUntil(clients.openWindow('/'));
-  }
+  const url = new URL(event.notification.data?.link || "/", self.location.origin);
+  event.waitUntil(self.clients.openWindow(url.origin === self.location.origin ? url.href : self.location.origin));
 });

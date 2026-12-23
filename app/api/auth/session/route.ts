@@ -1,39 +1,25 @@
-import { NextRequest, NextResponse } from "next/server";
-import { adminAuth, adminDb } from "@/lib/firebaseAdmin";
-import { getErrorMessage } from "@/lib/errors";
+import { cookies } from "next/headers";
+import { isOperator, SESSION_COOKIE } from "@/lib/admin";
+import { adminAuth } from "@/lib/firebaseAdmin";
 
-const SESSION_COOKIE = "sentinel_session";
-const SESSION_MAX_AGE = 60 * 60 * 8;
+const EIGHT_HOURS = 8 * 60 * 60;
 
-export async function POST(request: NextRequest) {
+export async function POST(request: Request) {
+  const body = await request.json().catch(() => null);
+  if (typeof body?.idToken !== "string" || !body.idToken) return Response.json({ error: "Sign in again." }, { status: 400 });
   try {
-    const { idToken } = await request.json();
-    if (typeof idToken !== "string" || !idToken) {
-      return NextResponse.json({ error: "A Firebase ID token is required." }, { status: 400 });
-    }
-
-    const decoded = await adminAuth.verifyIdToken(idToken);
-    const adminDoc = await adminDb.collection("admins").doc(decoded.uid).get();
-    if (!adminDoc.exists) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-
-    const sessionCookie = await adminAuth.createSessionCookie(idToken, { expiresIn: SESSION_MAX_AGE * 1000 });
-    const response = NextResponse.json({ message: "Session created" });
-    response.cookies.set(SESSION_COOKIE, sessionCookie, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: SESSION_MAX_AGE,
-      path: "/",
-    });
-    return response;
-  } catch (error: unknown) {
-    console.error("[session] Create error:", error);
-    return NextResponse.json({ error: getErrorMessage(error) }, { status: 401 });
+    const user = await adminAuth.verifyIdToken(body.idToken);
+    if (!(await isOperator(user.uid))) return Response.json({ error: "This account is not an operator of this site." }, { status: 403 });
+    const session = await adminAuth.createSessionCookie(body.idToken, { expiresIn: EIGHT_HOURS * 1000 });
+    (await cookies()).set(SESSION_COOKIE, session, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", maxAge: EIGHT_HOURS, path: "/" });
+    return Response.json({ ok: true });
+  } catch (error) {
+    console.error("[session]", error);
+    return Response.json({ error: "Sign-in failed on the server. Try again in a minute." }, { status: 503 });
   }
 }
 
 export async function DELETE() {
-  const response = NextResponse.json({ message: "Session cleared" });
-  response.cookies.set(SESSION_COOKIE, "", { httpOnly: true, maxAge: 0, path: "/" });
-  return response;
+  (await cookies()).delete(SESSION_COOKIE);
+  return Response.json({ ok: true });
 }

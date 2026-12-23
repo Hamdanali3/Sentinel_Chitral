@@ -1,0 +1,93 @@
+date,site,kind,date_precision,used_for_model,summary,source,source_url
+2000-08,Yarkhun,GLOF,approx,0,Outburst flood at Yarkhun Lasht,ICIMOD,https://www.icimod.org/
+2005-06,Yarkhun,GLOF,approx,0,Outburst flood at Brep,HMAGLOFDB v1 (CC BY 4.0),https://github.com/fidelsteiner/HMAGLOFDB
+2007,Mastuj,GLOF,approx,0,Outburst flood at Sonoghur,HMAGLOFDB v1 (CC BY 4.0),https://github.com/fidelsteiner/HMAGLOFDB
+2010-07-26,Booni,GLOF,exact,1,Glacier outburst flood in Booni Gol,Mahraka,http://www.mahraka.com/GLOF/the_day_the_glacier_broke.html
+2010-07-28,BindoGol,GLOF,exact,1,Outburst flood from the Bindo Gol glacier,HMAGLOFDB v1 (CC BY 4.0),https://github.com/fidelsteiner/HMAGLOFDB
+2011-08-24,Birir,flash flood,derived,1,"Floods in the Kalash valleys damage homes, crops and roads",Pamir Times,https://pamirtimes.net/2011/08/27/floods-hit-kalash-valley-and-adjacent-areas-resilient-community-fights-back-amid-widespread-destruction/
+2011-08-24,Bumburet,flash flood,derived,1,"Floods in the Kalash valleys damage homes, crops and roads",Pamir Times,https://pamirtimes.net/2011/08/27/floods-hit-kalash-valley-and-adjacent-areas-resilient-community-fights-back-amid-widespread-destruction/
+2013-06-15,Birir,flash flood,derived,1,Streams in high flood wash away dozens of footbridges,Dawn,https://www.dawn.com/news/1018613
+2013-06-15,Bumburet,flash flood,derived,1,Streams in high flood wash away dozens of footbridges,Dawn,https://www.dawn.com/news/1018613
+2013-06-15,Rumbur,flash flood,derived,1,Streams in high flood wash away dozens of footbridges,Dawn,https://www.dawn.com/news/1018613
+2013-07-31,Reshun,GLOF,exact,1,Outburst flood through Reshun village,Chitral Today,https://chitraltoday.net/2013/08/17/glacier-lake-outburst-floods-in-reshun/
+2013-07-31,Rumbur,flash flood,exact,1,Flash flood in Rumbur after torrential rain,District administration press release,https://www.pakwheels.com/forums/t/press-release-from-district-administration-chitral-regarding-flash-floods/222689
+2013-08-02,Rumbur,flash flood,exact,1,Rumbur road destroyed; valley cut off from Chitral,District administration press release,https://www.pakwheels.com/forums/t/press-release-from-district-administration-chitral-regarding-flash-floods/222689
+2013-08-02,Torkhow,flash flood,exact,1,"Flash flood in Shagram Nalla, Torkhow",District administration press release,https://www.pakwheels.com/forums/t/press-release-from-district-administration-chitral-regarding-flash-floods/222689
+2015-07,BindoGol,GLOF,approx,0,Outburst flood from the Bindo Gol glacier,HMAGLOFDB v1 (CC BY 4.0),https://github.com/fidelsteiner/HMAGLOFDB
+2015-07-16,Bumburet,flash flood,exact,1,Flash floods leave two dead and damage villages in the Kalash valleys,Express Tribune,https://tribune.com.pk/story/922187/caught-unprepared-chitral-flash-floods-leave-two-dead-villages-damaged
+2015-07-17,Lotkoh,flash flood,derived,1,Reshun power station and Garam Chashma hit by flash floods,Express Tribune,https://tribune.com.pk/story/923557/
+2015-07-17,Reshun,flash flood,derived,1,Reshun power station and Garam Chashma hit by flash floods,Express Tribune,https://tribune.com.pk/story/923557/
+2015-07-23,Bumburet,flash flood,derived,1,New wave of floods in Bumburet and Rumbur,Dawn,https://www.dawn.com/news/1196026
+2015-07-23,Rumbur,flash flood,derived,1,New wave of floods in Bumburet and Rumbur,Dawn,https://www.dawn.com/news/1196026
+2015-07-26,Reshun,flash flood,derived,1,Reshun among the worst hit villages; homes and bridges lost,Dawn,https://www.dawn.com/news/1196648
+2015-07-26,Torkhow,flash flood,exact,1,"About 30 homes destroyed in Rech, Torkhow",Dawn,https://www.dawn.com/news/1196648
+2015-07-28,Lotkoh,flash flood,exact,1,About 30 homes destroyed in Arkari,Dawn,https://www.dawn.com/news/1197092
+2015-07-28,Yarkhun,flash flood,exact,1,"About 45 homes destroyed in Brep, Yarkhun",Dawn,https://www.dawn.com/news/1197092
+2015-07-29,Torkhow,flash flood,derived,1,Flood damage in Terich and Werkup,Dawn,https://www.dawn.com/news/1197223
+2015-07-31,Torkhow,flash flood,derived,1,"Flood in Rayeen, Torkhow",Dawn,https://www.dawn.com/news/1197736
+2015-08-01,Bumburet,flash flood,exact,1,Another flood through the Kalash valleys,Daily Times,https://dailytimes.com.pk/?p=99631
+2015-08-01,Rumbur,flash flood,exact,1,Another flood through the Kalash valleys,Daily Times,https://dailytimes.com.pk/?p=99631
+2016-07-02,Drosh,flash flood,exact,1,Night flood in Ursoon kills at least 30 people,PDMA KP via ReliefWeb,https://reliefweb.int/report/pakistan/special-report-flash-floods-chitral-pdma-03-jul-2016
+2017-06-28,Yarkhun,GLOF,derived,1,Outburst flood washes away the only road to Yarkhun,Dawn,https://www.dawn.com/news/1342096
+2017-08-02,Lotkoh,flash flood,derived,1,Flash flood in Safed Arkari destroys forest and farmland,"Dawn, 3 August 2017 (link not recorded)",
+2018-06-10,Bumburet,flash flood,exact,1,"Homes, crops and orchards lost in Kandesar and Krakal, Bumburet",Dawn,https://www.dawn.com/news/1413334
+2018-06-10,Lotkoh,flash flood,exact,1,Homes lost to flash floods in Arkari,Dawn,https://www.dawn.com/news/1413334
+2018-08-09,ShishiKoh,flash flood,derived,1,Flash floods inundate villages in Shishi Koh,Dawn,https://www.dawn.com/news/1426027
+2018-08-18,Drosh,flash flood,derived,1,About 60 homes damaged around Drosh,Dawn,https://www.dawn.com/news/1427830
+2018-08-22,Drosh,flash flood,exact,1,"27 homes damaged in Osiak, Drosh on Eid day",Dawn,https://www.dawn.com/news/1428693
+2019-04-05,Reshun,flash flood,derived,1,Reshun inundated; water channels damaged,Chitral Today,https://chitraltoday.net/2019/04/06/flash-floods/
+2019-07-07,Golain,GLOF,exact,1,Outburst flood from the Rogheli glacier; Golain cut off,HMAGLOFDB v1 (CC BY 4.0),https://github.com/fidelsteiner/HMAGLOFDB
+2019-07-30,Torkhow,flash flood,derived,1,"Cloudburst floods in Werkup, Rech and Parkusap",Dawn,https://www.dawn.com/news/1497362
+2019-07-30,Yarkhun,flash flood,derived,1,"Cloudburst floods in Werkup, Rech and Parkusap",Dawn,https://www.dawn.com/news/1497362
+2020-07-13,Golain,GLOF,exact,1,Second outburst flood from the Rogheli glacier,HMAGLOFDB v1 (CC BY 4.0),https://github.com/fidelsteiner/HMAGLOFDB
+2020-08-14,Yarkhun,GLOF,exact,1,Yarkhun Lasht flood (listed as a GLOF; ICIMOD attributes it to other causes),HMAGLOFDB v1 (CC BY 4.0),https://github.com/fidelsteiner/HMAGLOFDB
+2020-08-19,Bumburet,flash flood,derived,1,Torrential rain floods villages and crops in Bumburet,Dawn,https://www.dawn.com/news/1575349
+2020-08-25,Rumbur,flash flood,derived,1,Flood submerges two villages in Rumbur,Dawn,https://www.dawn.com/news/1576627
+2020-08-27,Golain,flash flood,derived,1,Flash flood in Golain valley,Dawn,https://www.dawn.com/news/1576784
+2020-08-27,Reshun,flash flood,derived,1,Reshun flood; more than 600 households without drinking water,Dawn,https://www.dawn.com/news/1576802
+2021-07-29,Bumburet,flash flood,derived,1,Flash floods in several valleys of Chitral,Dawn,https://www.dawn.com/news/1637645
+2021-07-29,Lotkoh,flash flood,derived,1,Flash floods in several valleys of Chitral,Dawn,https://www.dawn.com/news/1637645
+2021-07-29,ShishiKoh,flash flood,derived,1,Flash floods in several valleys of Chitral,Dawn,https://www.dawn.com/news/1637645
+2021-07-29,Yarkhun,flash flood,derived,1,Flash floods in several valleys of Chitral,Dawn,https://www.dawn.com/news/1637645
+2022-06-29,Lotkoh,GLOF,derived,1,Outburst flood in Arkari,UNDP GLOF-II flood report 2022,https://www.adaptation-undp.org/sites/default/files/resources/glof-ii-flood_report.pdf
+2022-07-02,Mastuj,GLOF,exact,1,Outburst floods in Sholkoch Gol and Harchin Gol,UNDP GLOF-II flood report 2022,https://www.adaptation-undp.org/sites/default/files/resources/glof-ii-flood_report.pdf
+2022-07-02,Yarkhun,GLOF,exact,1,Outburst floods in Sholkoch Gol and Harchin Gol,UNDP GLOF-II flood report 2022,https://www.adaptation-undp.org/sites/default/files/resources/glof-ii-flood_report.pdf
+2022-07-05,Yarkhun,GLOF,exact,1,"Outburst flood in Chekan Gol, Brep",UNDP GLOF-II flood report 2022,https://www.adaptation-undp.org/sites/default/files/resources/glof-ii-flood_report.pdf
+2022-07-08,Reshun,GLOF,exact,1,Outburst flood in Reshun Gol,UNDP GLOF-II flood report 2022,https://www.adaptation-undp.org/sites/default/files/resources/glof-ii-flood_report.pdf
+2022-08-19,Mastuj,flash flood,exact,1,Heavy rain floods six places in Mastuj tehsil,PDMA KP daily situation report,https://rms.pdma.gov.pk/ViewDSR.aspx?DSRID=2342
+2022-08-19,Reshun,flash flood,exact,1,Heavy rain floods six places in Mastuj tehsil,PDMA KP daily situation report,https://rms.pdma.gov.pk/ViewDSR.aspx?DSRID=2342
+2022-08-19,Yarkhun,flash flood,exact,1,Heavy rain floods six places in Mastuj tehsil,PDMA KP daily situation report,https://rms.pdma.gov.pk/ViewDSR.aspx?DSRID=2342
+2022-08-20,Reshun,flash flood,derived,1,"Reshun, Brep and Chuinj flooded again",Dawn,https://www.dawn.com/news/1705924
+2022-08-20,Yarkhun,flash flood,derived,1,"Reshun, Brep and Chuinj flooded again",Dawn,https://www.dawn.com/news/1705924
+2023-07-22,ChitralGol,flash flood,exact,1,Emergency declared in Lower and Upper Chitral,Dawn,https://www.dawn.com/news/1766364
+2023-07-22,Golain,flash flood,exact,1,Emergency declared in Lower and Upper Chitral,Dawn,https://www.dawn.com/news/1766364
+2023-07-22,Lotkoh,flash flood,exact,1,Emergency declared in Lower and Upper Chitral,Dawn,https://www.dawn.com/news/1766364
+2023-07-22,Mastuj,flash flood,exact,1,Emergency declared in Lower and Upper Chitral,Dawn,https://www.dawn.com/news/1766364
+2023-07-22,Rumbur,flash flood,exact,1,Emergency declared in Lower and Upper Chitral,Dawn,https://www.dawn.com/news/1766364
+2023-07-22,Yarkhun,flash flood,exact,1,Emergency declared in Lower and Upper Chitral,Dawn,https://www.dawn.com/news/1766364
+2024-07-10,Reshun,river flood,approx,0,Chitral River erodes Reshun; five families homeless,Dawn,https://www.dawn.com/news/1844863
+2024-07-15,Drosh,flash flood,derived,1,"Homes, shops and two mosques washed away in Broze, Orghoch and Shishi Koh",Dawn,https://www.dawn.com/news/1846037
+2024-07-15,ShishiKoh,flash flood,derived,1,"Homes, shops and two mosques washed away in Broze, Orghoch and Shishi Koh",Dawn,https://www.dawn.com/news/1846037
+2024-07-30,Reshun,flash flood,exact,1,Heavy floods in Reshun and Madaklasht on 29-30 July,UN OCHA via ReliefWeb,https://reliefweb.int/report/pakistan/floods-rapid-needs-analysis-report-2024-chitral-pakistan
+2024-07-30,ShishiKoh,flash flood,exact,1,Heavy floods in Reshun and Madaklasht on 29-30 July,UN OCHA via ReliefWeb,https://reliefweb.int/report/pakistan/floods-rapid-needs-analysis-report-2024-chitral-pakistan
+2024-07-31,Torkhow,flash flood,exact,1,"About 45 homes destroyed in Sorech, Rech",Pamir Times,https://pamirtimes.net/2024/07/31/calamity-hits-sorech-in-upper-chitral-as-flood-washes-away-80-of-the-village/
+2024-08-03,Booni,GLOF,derived,1,Outburst floods sweep away homes and bridges,Dawn,https://www.dawn.com/news/1849937
+2024-08-03,Mastuj,GLOF,derived,1,Outburst floods sweep away homes and bridges,Dawn,https://www.dawn.com/news/1849937
+2024-08-03,ShishiKoh,GLOF,derived,1,Outburst floods sweep away homes and bridges,Dawn,https://www.dawn.com/news/1849937
+2025-06-24,Mastuj,GLOF,exact,1,Outburst flood in the Laspur valley,HMAGLOFDB v1 (CC BY 4.0),https://github.com/fidelsteiner/HMAGLOFDB
+2025-07-08,Mastuj,flash flood,derived,1,"Flood in Gasht, Laspur",Chitral Today,https://chitraltoday.net/2025/07/09/flash-flood-damages-homes-crops-in-gasht-village/
+2025-08-14,Yarkhun,GLOF,exact,1,Yarkhun Lasht flood damages 25 homes and kills a girl,Dawn,https://www.dawn.com/news/1930941
+2025-09-16,Drosh,flash flood,exact,1,Bridges and roads damaged between Drosh and Lowari,Dawn,https://www.dawn.com/news/1942529
+2026-05-12,Bumburet,flash flood,derived,1,Flash floods cut the Kalash valley roads,The News,https://www.thenews.pk/print/1415245-flash-flooding-damages-roads-in-kalash-valleys
+2026-05-12,Rumbur,flash flood,derived,1,Flash floods cut the Kalash valley roads,The News,https://www.thenews.pk/print/1415245-flash-flooding-damages-roads-in-kalash-valleys
+2026-05-24,Bumburet,flash flood,derived,1,Flash floods wash away roads and inundate crops,Dawn,https://www.dawn.com/news/2002819
+2026-05-24,Rumbur,flash flood,derived,1,Flash floods wash away roads and inundate crops,Dawn,https://www.dawn.com/news/2002819
+2026-06-30,Drosh,flash flood,derived,1,"First monsoon spell floods Broz, Ayun, Drosh and Phashk",Chitral Today,https://chitraltoday.net/2026/07/01/heavy-rains-trigger-flash-floods-in-lower-chitral-no-casualties/
+2026-06-30,Yarkhun,flash flood,derived,1,"First monsoon spell floods Broz, Ayun, Drosh and Phashk",Chitral Today,https://chitraltoday.net/2026/07/01/heavy-rains-trigger-flash-floods-in-lower-chitral-no-casualties/
+2026-07-19,ShishiKoh,flash flood,derived,1,Flash flood in Shishi Koh,Chitral Today,https://chitraltoday.net/2026/07/20/flood-damages-roads-houses-in-shishi-koh/
+2026-08-03,Booni,flash flood,derived,1,Outburst flood and cloudbursts cause damage across Chitral,Dawn,https://www.dawn.com/news/2020621
+2026-08-03,Lotkoh,flash flood,derived,1,Outburst flood and cloudbursts cause damage across Chitral,Dawn,https://www.dawn.com/news/2020621
+2026-08-03,Mastuj,flash flood,derived,1,Outburst flood and cloudbursts cause damage across Chitral,Dawn,https://www.dawn.com/news/2020621
+2026-08-03,Reshun,flash flood,derived,1,Outburst flood and cloudbursts cause damage across Chitral,Dawn,https://www.dawn.com/news/2020621
+2026-08-03,ShishiKoh,flash flood,derived,1,Outburst flood and cloudbursts cause damage across Chitral,Dawn,https://www.dawn.com/news/2020621
+2026-08-10,Drosh,flash flood,derived,1,Cloudburst floods Broz and Gumbas Gol,Express Tribune,https://tribune.com.pk/story/2623424/cloudburst-ravages-lower-chitral
